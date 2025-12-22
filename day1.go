@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"io"
 	"log"
-	"math"
 	"os"
 	"strconv"
 )
@@ -44,20 +43,12 @@ func main() {
 				var turns string = line[1:]
 				turnsNumber, _ := strconv.Atoi(turns) // regular type conversion can not be used for string -> int, T(v) conversions work between numeric types
 
-				//TODO: This does not work for larger numbers
 				diff := currNumber - turnsNumber
-				if diff < 0 {
-					currNumber = maxNumber - int(math.Abs(float64(diff)))
-				} else {
-					currNumber = diff
-				}
+				currNumber = mod(diff, maxNumber) // custom function to ensure modulo is always non-negative when diff is negative
 
 				if currNumber == 0 {
 					zeroCount += 1
 				}
-
-				fmt.Print("currNumber is ", currNumber)
-				fmt.Print("\n")
 
 			} else { //RIGHT
 				var line string = res[0]
@@ -68,9 +59,6 @@ func main() {
 				if currNumber == 0 {
 					zeroCount += 1
 				}
-
-				fmt.Print(currNumber)
-				fmt.Print("\n")
 			}
 
 			res = append(res[:0], res[1:]...) // removes first element of the slice, append all elements but first
@@ -80,4 +68,8 @@ func main() {
 		}
 	}
 	fmt.Print(zeroCount)
+}
+
+func mod(a, b int) int {
+	return (a%b + b) % b
 }
